@@ -1,0 +1,113 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import { SITE } from '../consts';
+---
+
+<BaseLayout
+  title="关于"
+  description={`关于 ${SITE.name} 和这个小站：为什么写，写些什么，以及这个博客是怎样被搭建起来的。`}
+>
+  <PageHeader
+    eyebrow="ABOUT / 关于"
+    title={`你好，我是 ${SITE.name}。`}
+    description="欢迎来到我的个人博客。这里存放一些不想被时间冲走的想法。"
+    titleClass="page-title--keep-all"
+  />
+
+  <div class="container about-layout">
+    <div class="about-copy">
+      <p class="about-lead">这是一个不太赶时间的地方。</p>
+      <p>
+        没有固定的更新频率，也没有非写不可的话题。想写的时候就坐下来，写完了就放到这里。
+      </p>
+      <p>
+        建立这个站的想法很简单：给那些不适合发在朋友圈、又舍不得忘记的念头，找一个安静的地方。它不必被很多人看见，但应该能被好好保存。
+      </p>
+      <p>
+        我在这里写生活里的小事，也写读过的书和偶尔的技术折腾。它们不一定深刻，但都经过认真对待。
+      </p>
+
+      <h2>我在这里写什么</h2>
+      <div class="about-topics">
+        <article class="about-topic">
+          <span class="about-topic-num">01</span>
+          <div>
+            <h3>生活</h3>
+            <p>一顿饭、一场雨、一次没有目的的散步。那些看起来不值一提的瞬间，往往最能说明我们是谁。</p>
+          </div>
+        </article>
+        <article class="about-topic">
+          <span class="about-topic-num">02</span>
+          <div>
+            <h3>阅读</h3>
+            <p>不写规整的书评，只记下合上书以后还留在心里的句子，以及它们和我生活之间的回声。</p>
+          </div>
+        </article>
+        <article class="about-topic">
+          <span class="about-topic-num">03</span>
+          <div>
+            <h3>技术</h3>
+            <p>偶尔折腾出来的小工具，和过程中踩过的坑。写给未来的自己，也写给恰好需要的你。</p>
+          </div>
+        </article>
+      </div>
+
+      <h2>为什么要有自己的网站</h2>
+      <p>
+        社交平台会改变规则，时间线会刷新掉昨天。自己的网站慢一点，但它属于自己：想写的时候写，不想写的时候就让它安静地待着。
+      </p>
+      <p>
+        这里没有推荐算法，也不统计谁读了多久。页面很轻，文字都在自己的文件里。对我来说，这已经足够。
+      </p>
+
+      <blockquote>
+        写作不是为了得到答案，而是为了看见自己正在想什么。
+      </blockquote>
+
+      <h2>接下来</h2>
+      <p>
+        这个小站会慢慢长大。也许以后会增加新的栏目，也许只是隔着很久更新一篇文章。无论怎样，我都希望它保持现在的样子：简单、诚实、不着急。
+      </p>
+      <p>
+        谢谢你读到这里。愿我们都能把日子过得具体一点。
+      </p>
+
+      <p class="about-signature">— {SITE.name}</p>
+    </div>
+
+    <aside class="profile-card" aria-label="个人简介">
+      <div class="profile-head">
+        <div class="profile-avatar" aria-hidden="true">
+          {SITE.name.slice(0, 1)}
+        </div>
+        <div>
+          <p class="profile-name">{SITE.name}</p>
+          <p class="profile-role">文字与日常的记录者</p>
+        </div>
+      </div>
+
+      <p class="profile-bio">这里是我的数字自留地。慢慢写，慢慢生活。</p>
+
+      <dl class="profile-facts">
+        <div>
+          <dt>开始写博客</dt>
+          <dd>{SITE.since}</dd>
+        </div>
+        <div>
+          <dt>常写</dt>
+          <dd>生活 · 阅读 · 技术</dd>
+        </div>
+        <div>
+          <dt>更新</dt>
+          <dd>不定期，但会一直写</dd>
+        </div>
+      </dl>
+
+      <a class="profile-rss" href="/rss.xml">
+        <span>订阅 RSS</span>
+        <span aria-hidden="true">↗</span>
+      </a>
+    </aside>
+  </div>
+</BaseLayout>

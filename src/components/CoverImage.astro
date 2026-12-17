@@ -1,0 +1,30 @@
+---
+interface Props {
+  src?: string;
+  alt?: string;
+  title: string;
+  eager?: boolean;
+}
+
+const { src, alt, title, eager = false } = Astro.props;
+---
+
+{src ? (
+  <img
+    src={src}
+    alt={alt ?? `${title} 的封面`}
+    width="1200"
+    height="675"
+    loading={eager ? 'eager' : 'lazy'}
+    fetchpriority={eager ? 'high' : undefined}
+    decoding="async"
+  />
+) : (
+  <div
+    class="cover-fallback"
+    role="img"
+    aria-label={`${title} 的默认封面`}
+  >
+    <span>{title.trim().slice(0, 1)}</span>
+  </div>
+)}

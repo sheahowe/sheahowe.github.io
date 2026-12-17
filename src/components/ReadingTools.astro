@@ -1,0 +1,51 @@
+<script>
+  const progressBar = document.querySelector('[data-reading-progress]');
+
+  if (progressBar instanceof HTMLElement) {
+    const updateProgress = () => {
+      const scrollable =
+        document.documentElement.scrollHeight - window.innerHeight;
+      const progress =
+        scrollable > 0 ? Math.min(Math.max(window.scrollY / scrollable, 0), 1) : 0;
+      progressBar.style.transform = `scaleX(${progress})`;
+    };
+
+    updateProgress();
+    window.addEventListener('scroll', updateProgress, { passive: true });
+    window.addEventListener('resize', updateProgress);
+  }
+
+  document.querySelectorAll('.prose pre').forEach((pre) => {
+    if (pre.parentElement?.classList.contains('code-block')) return;
+
+    const wrapper = document.createElement('div');
+    wrapper.className = 'code-block';
+    pre.parentNode?.insertBefore(wrapper, pre);
+    wrapper.appendChild(pre);
+
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'copy-code';
+    button.textContent = '复制';
+    button.setAttribute('aria-label', '复制代码');
+    wrapper.appendChild(button);
+
+    button.addEventListener('click', async () => {
+      const code = pre.querySelector('code')?.innerText ?? pre.textContent ?? '';
+
+      try {
+        if (!navigator.clipboard) throw new Error('Clipboard unavailable');
+        await navigator.clipboard.writeText(code);
+        button.textContent = '已复制';
+        button.classList.add('copied');
+      } catch {
+        button.textContent = '复制失败';
+      }
+
+      window.setTimeout(() => {
+        button.textContent = '复制';
+        button.classList.remove('copied');
+      }, 1800);
+    });
+  });
+</script>

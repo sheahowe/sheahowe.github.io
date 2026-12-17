@@ -1,0 +1,109 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { SITE } from '../../consts';
+import CoverImage from '../../components/CoverImage.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import TagList from '../../components/TagList.astro';
+import {
+  formatDate,
+  getPosts,
+  getPostPath,
+  getReadingTime,
+  getTagCounts,
+  type Post,
+} from '../../lib/posts';
+
+const posts = await getPosts();
+const tagNames = getTagCounts(posts).map(({ tag }) => tag);
+
+const yearGroups = new Map<number, Post[]>();
+for (const post of posts) {
+  const year = post.data.pubDate.getUTCFullYear();
+  const existing = yearGroups.get(year) ?? [];
+  existing.push(post);
+  yearGroups.set(year, existing);
+}
+const years = [...yearGroups.entries()].sort(([a], [b]) => b - a);
+---
+
+<BaseLayout
+  title="所有文章"
+  description={`${SITE.name} 写下的全部文章，按时间整理。关于生活、阅读和技术的记录都在这里。`}
+>
+  <PageHeader
+    eyebrow="ARCHIVE / 文章"
+    title="所有文章"
+    description="写过的都留在这里。按时间排好，偶尔回来看看，也算是一种重逢。"
+  />
+
+  <div class="container archive-content">
+    {tagNames.length > 0 && (
+      <div class="archive-filter">
+        <span class="archive-filter-label">按标签浏览</span>
+        <TagList tags={tagNames} linked label="按标签浏览文章" />
+      </div>
+    )}
+
+    {years.length === 0 && (
+      <div class="posts-empty">还没有文章。第一篇文章正在路上。</div>
+    )}
+
+    {years.map(([year, yearPosts]) => (
+      <section class="archive-year" aria-labelledby={`archive-year-${year}`}>
+        <div class="archive-year-head">
+          <h2 id={`archive-year-${year}`}>{year}</h2>
+          <span class="rule" aria-hidden="true"></span>
+          <span class="archive-year-count">
+            {yearPosts.length.toString().padStart(2, '0')} 篇
+          </span>
+        </div>
+
+        <div class="archive-list">
+          {yearPosts.map((post) => (
+            <article class="archive-item">
+              <div class="archive-cover">
+                <CoverImage
+                  src={post.data.cover}
+                  alt={post.data.coverAlt}
+                  title={post.data.title}
+                />
+              </div>
+
+              <div class="archive-main">
+                <div class="archive-meta">
+                  <time datetime={post.data.pubDate.toISOString()}>
+                    {formatDate(post.data.pubDate)}
+                  </time>
+                  <span aria-hidden="true">·</span>
+                  <span>{getReadingTime(post)} 分钟阅读</span>
+                </div>
+
+                <h3>
+                  <a class="archive-title-link" href={getPostPath(post)}>
+                    {post.data.title}
+                  </a>
+                </h3>
+
+                <p class="archive-desc">{post.data.description}</p>
+
+                <TagList tags={post.data.tags} linked label="文章标签" />
+              </div>
+
+              <span class="archive-arrow" aria-hidden="true">
+                <svg width="17" height="17" viewBox="0 0 17 17" fill="none">
+                  <path
+                    d="M4 13 13 4M6 4h7v7"
+                    stroke="currentColor"
+                    stroke-width="1.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </span>
+            </article>
+          ))}
+        </div>
+      </section>
+    ))}
+  </div>
+</BaseLayout>

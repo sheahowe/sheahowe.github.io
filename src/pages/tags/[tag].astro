@@ -1,0 +1,47 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { SITE } from '../../consts';
+import PageHeader from '../../components/PageHeader.astro';
+import PostCard from '../../components/PostCard.astro';
+import { getPosts, getTagCounts } from '../../lib/posts';
+
+export async function getStaticPaths() {
+  const posts = await getPosts();
+  const tags = getTagCounts(posts);
+
+  return tags.map(({ tag }) => ({
+    params: { tag },
+    props: { tag },
+  }));
+}
+
+interface Props {
+  tag: string;
+}
+
+const { tag } = Astro.props;
+const posts = (await getPosts()).filter((post) => post.data.tags.includes(tag));
+---
+
+<BaseLayout
+  title={`标签：${tag}`}
+  description={`围绕「${tag}」写下的 ${posts.length} 篇文章。来自 ${SITE.name} 的个人博客。`}
+>
+  <PageHeader
+    eyebrow="TAG / 标签"
+    title={`#${tag}`}
+    description={`围绕「${tag}」写下的 ${posts.length} 篇文章。`}
+  >
+    <div class="page-header-links">
+      <a class="back-link" href="/tags/">
+        <span aria-hidden="true">←</span> 全部标签
+      </a>
+    </div>
+  </PageHeader>
+
+  <div class="container tag-page-content">
+    <div class="post-grid">
+      {posts.map((post) => <PostCard post={post} />)}
+    </div>
+  </div>
+</BaseLayout>

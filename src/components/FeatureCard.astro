@@ -1,0 +1,59 @@
+---
+import {
+  formatDate,
+  getPostPath,
+  getReadingTime,
+  type Post,
+} from '../lib/posts';
+import CoverImage from './CoverImage.astro';
+import TagList from './TagList.astro';
+
+interface Props {
+  post: Post;
+}
+
+const { post } = Astro.props;
+const { data } = post;
+const href = getPostPath(post);
+---
+
+<article class="feature-card">
+  <div class="feature-cover">
+    <CoverImage
+      src={data.cover}
+      alt={data.coverAlt}
+      title={data.title}
+      eager={true}
+    />
+  </div>
+
+  <div class="feature-content">
+    <div class="feature-meta">
+      <span class="feature-flag">精选</span>
+      <time datetime={data.pubDate.toISOString()}>{formatDate(data.pubDate)}</time>
+      <span aria-hidden="true">·</span>
+      <span>{getReadingTime(post)} 分钟阅读</span>
+    </div>
+
+    <h3>
+      <a href={href} aria-label={`阅读文章：${data.title}`}>{data.title}</a>
+    </h3>
+
+    <p class="feature-excerpt">{data.description}</p>
+
+    <TagList tags={data.tags} />
+
+    <span class="feature-more" aria-hidden="true">
+      阅读全文
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+        <path
+          d="M3 8h9M8.5 3.5 13 8l-4.5 4.5"
+          stroke="currentColor"
+          stroke-width="1.5"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+      </svg>
+    </span>
+  </div>
+</article>

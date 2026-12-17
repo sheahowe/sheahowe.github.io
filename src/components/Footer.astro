@@ -1,0 +1,43 @@
+---
+import { SITE } from '../consts';
+
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div class="footer-top">
+      <div class="footer-intro">
+        <p class="eyebrow">{SITE.name} / PERSONAL BLOG</p>
+        <h2>下一篇，<br />写点什么呢？</h2>
+        <p class="footer-desc">
+          谢谢你来这里坐了一会儿。如果愿意，可以订阅 RSS，或者在某个安静的下午再回来看看。
+        </p>
+      </div>
+
+      <nav class="footer-nav" aria-label="页脚导航">
+        <div class="footer-col">
+          <h3>浏览</h3>
+          <ul>
+            <li><a href="/">首页</a></li>
+            <li><a href="/posts/">全部文章</a></li>
+            <li><a href="/about/">关于</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>探索</h3>
+          <ul>
+            <li><a href="/tags/">全部标签</a></li>
+            <li><a href="/rss.xml">RSS 订阅</a></li>
+            <li><a href="#top">回到顶部</a></li>
+          </ul>
+        </div>
+      </nav>
+    </div>
+
+    <div class="footer-bottom">
+      <span>© {year} {SITE.name} · 始于 {SITE.since}</span>
+      <span>用 Astro 搭建 · 文字与数据都在自己手里</span>
+    </div>
+  </div>
+</footer>

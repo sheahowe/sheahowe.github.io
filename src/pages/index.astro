@@ -1,0 +1,156 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import FeatureCard from '../components/FeatureCard.astro';
+import PostCard from '../components/PostCard.astro';
+import { SITE } from '../consts';
+import { getPosts, getTagCounts } from '../lib/posts';
+
+const posts = await getPosts();
+const featured = posts.find((post) => post.data.featured) ?? posts[0];
+const morePosts = posts
+  .filter((post) => post.id !== featured?.id)
+  .slice(0, 4);
+const tagCount = getTagCounts(posts).length;
+const postCount = posts.length.toString().padStart(2, '0');
+const tagCountLabel = tagCount.toString().padStart(2, '0');
+---
+
+<BaseLayout>
+  <section class="hero container">
+    <div class="hero-copy">
+      <p class="eyebrow">PERSONAL BLOG · EST. {SITE.since}</p>
+      <h1>
+        把普通的日子，<br />写得<em class="hero-highlight">具体<svg
+            class="hero-swoosh"
+            viewBox="0 0 200 20"
+            preserveAspectRatio="none"
+            aria-hidden="true"
+          >
+            <path
+              d="M4 13C45 4 118 3 196 9"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="6"
+              stroke-linecap="round"></path>
+          </svg></em>一点。
+      </h1>
+      <p class="hero-lead">
+        你好，我是 {SITE.name}。欢迎来到我的<span class="nowrap">小站</span>。<span class="nowrap">这里</span>没有宏大的结论，只有<span class="nowrap">一些</span><span class="nowrap">关于</span>生活、阅读和<span class="nowrap">技术</span>的诚实记录。
+      </p>
+      <div class="hero-actions">
+        <a class="button button--primary" href="/posts/">
+          开始阅读
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path
+              d="M3 8h9M8.5 3.5 13 8l-4.5 4.5"
+              stroke="currentColor"
+              stroke-width="1.5"
+              stroke-linecap="round"
+              stroke-linejoin="round"></path>
+          </svg>
+        </a>
+        <a class="button button--ghost" href="/about/">关于我</a>
+      </div>
+      <ul class="hero-stats" aria-label="博客概况">
+        <li><strong>{postCount}</strong><span>篇文章</span></li>
+        <li><strong>{tagCountLabel}</strong><span>个标签</span></li>
+        <li><strong>{SITE.since}</strong><span>开始记录</span></li>
+      </ul>
+    </div>
+
+    <div class="hero-art" aria-hidden="true">
+      <div class="hero-art-dots"></div>
+      <div class="hero-art-orbit"></div>
+      <div class="hero-art-sun"></div>
+
+      <div class="art-card">
+        <div class="art-tape"></div>
+        <div class="art-label">
+          <span>NOTE / 001</span>
+          <span>{SITE.since}</span>
+        </div>
+        <p class="art-quote">
+          把日子<br />
+          过得像<br />
+          <em>自己的</em>。
+        </p>
+        <div class="art-foot">
+          <span class="art-sign">每天写一点</span>
+          <span class="art-star">✦</span>
+        </div>
+      </div>
+
+      <div class="art-note">
+        <div class="art-note-sun"></div>
+        <p>今天<br />天气很好</p>
+      </div>
+
+      <div class="art-badge">
+        <svg viewBox="0 0 100 100">
+          <defs>
+            <path
+              id="badge-circle"
+              d="M50,50 m-37,0 a37,37 0 1,1 74,0 a37,37 0 1,1 -74,0"></path>
+          </defs>
+          <text
+            fill="currentColor"
+            font-family="'SFMono-Regular', Menlo, Consolas, monospace"
+            font-size="7.4"
+            letter-spacing="2"
+          >
+            <textPath href="#badge-circle" startOffset="0">
+              记录 · 观察 · 思考 · 生活 ·
+            </textPath>
+          </text>
+        </svg>
+        <span class="art-badge-glyph">写</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="home-section container" aria-labelledby="latest-heading">
+    <div class="section-heading">
+      <div>
+        <p class="eyebrow">LATEST WRITING</p>
+        <h2 id="latest-heading">最近写下的</h2>
+      </div>
+      <a class="text-link" href="/posts/">
+        全部文章
+        <span aria-hidden="true">→</span>
+      </a>
+    </div>
+
+    {featured ? (
+      <FeatureCard post={featured} />
+    ) : (
+      <div class="posts-empty">第一篇文章正在路上。</div>
+    )}
+
+    {morePosts.length > 0 && (
+      <div class="post-grid">
+        {morePosts.map((post) => <PostCard post={post} />)}
+      </div>
+    )}
+  </section>
+
+  <section class="home-about" aria-labelledby="about-heading">
+    <div class="container">
+      <div class="home-about-inner">
+        <div class="home-about-copy">
+          <p class="eyebrow">ABOUT THIS SPACE</p>
+          <h2 id="about-heading">一个不着急的地方。</h2>
+          <p>
+            这里不追热点，也不为算法写作。只是把读过的书、走过的路和偶尔冒出来的想法，认真地放在一个属于自己的地方。慢一点没关系，写得真一点就好。
+          </p>
+          <a class="text-link" href="/about/">
+            关于这个小站
+            <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+        <div class="home-about-art" aria-hidden="true">
+          <span class="home-about-kanji">写</span>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

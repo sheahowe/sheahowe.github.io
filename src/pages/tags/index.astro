@@ -1,0 +1,50 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { SITE } from '../../consts';
+import PageHeader from '../../components/PageHeader.astro';
+import { getPosts, getTagCounts, getTagPath } from '../../lib/posts';
+
+const posts = await getPosts();
+const tags = getTagCounts(posts);
+---
+
+<BaseLayout
+  title="全部标签"
+  description={`按标签浏览 ${SITE.name} 的博客文章。生活、随笔、阅读、技术，每个标签下都是一小段记录。`}
+>
+  <PageHeader
+    eyebrow="TAGS / 标签"
+    title="按标签逛"
+    description="每一篇文章都有它关心的话题。选一个你感兴趣的词，随意逛逛。"
+  />
+
+  <div class="container tag-page-content">
+    {tags.length > 0 ? (
+      <div class="tag-grid">
+        {tags.map(({ tag, count }) => (
+          <a class="tag-card" href={getTagPath(tag)}>
+            <span class="tag-card-main">
+              <span class="tag-card-name">{tag}</span>
+              <span class="tag-card-count">
+                {count.toString().padStart(2, '0')} 篇文章
+              </span>
+            </span>
+            <span class="tag-card-arrow" aria-hidden="true">
+              <svg width="17" height="17" viewBox="0 0 17 17" fill="none">
+                <path
+                  d="M4 13 13 4M6 4h7v7"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </span>
+          </a>
+        ))}
+      </div>
+    ) : (
+      <div class="posts-empty">还没有标签。等第一篇文章发布后，这里就会热闹起来。</div>
+    )}
+  </div>
+</BaseLayout>

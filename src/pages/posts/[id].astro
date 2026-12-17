@@ -1,0 +1,125 @@
+---
+import { render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import CoverImage from '../../components/CoverImage.astro';
+import ReadingTools from '../../components/ReadingTools.astro';
+import TagList from '../../components/TagList.astro';
+import {
+  formatDate,
+  getPostNeighbors,
+  getPostPath,
+  getPosts,
+  getReadingTime,
+  type Post,
+} from '../../lib/posts';
+
+export async function getStaticPaths() {
+  const posts = await getPosts();
+
+  return posts.map((post) => ({
+    params: { id: post.id },
+    props: { post },
+  }));
+}
+
+interface Props {
+  post: Post;
+}
+
+const { post } = Astro.props;
+const { data } = post;
+const { Content } = await render(post);
+const posts = await getPosts();
+const { previous, next } = getPostNeighbors(posts, post);
+const year = data.pubDate.getUTCFullYear();
+---
+
+<BaseLayout
+  title={data.title}
+  description={data.description}
+  article
+  showProgress
+>
+  <article class="post">
+    <header class="post-header container container--tight">
+      <div class="post-topline">
+        <a class="back-link" href="/posts/">
+          <span aria-hidden="true">←</span> 全部文章
+        </a>
+        <span class="post-journal">JOURNAL / {year}</span>
+      </div>
+
+      <TagList tags={data.tags} linked label="文章标签" />
+
+      <h1>{data.title}</h1>
+
+      <p class="post-deck">{data.description}</p>
+
+      <div class="post-meta">
+        <time datetime={data.pubDate.toISOString()}>
+          {formatDate(data.pubDate)}
+        </time>
+        <span class="meta-dot" aria-hidden="true"></span>
+        <span>{getReadingTime(post)} 分钟阅读</span>
+        {data.updatedDate && (
+          <>
+            <span class="meta-dot" aria-hidden="true"></span>
+            <span>更新于 {formatDate(data.updatedDate)}</span>
+          </>
+        )}
+      </div>
+    </header>
+
+    <figure class="post-cover container">
+      <div class="post-cover-frame">
+        <CoverImage
+          src={data.cover}
+          alt={data.coverAlt}
+          title={data.title}
+          eager={true}
+        />
+      </div>
+    </figure>
+
+    <div class="container container--reading post-body">
+      <div class="prose">
+        <Content />
+      </div>
+
+      <footer class="post-footer">
+        <div class="post-end">
+          <span class="post-end-mark">— 完 —</span>
+          <TagList tags={data.tags} linked label="文章标签" />
+          <p class="post-end-note">
+            如果喜欢，可以<a href="/rss.xml">订阅 RSS</a>，下一篇见。
+          </p>
+        </div>
+      </footer>
+    </div>
+
+    {(previous || next) && (
+      <nav
+        class="post-neighbors container container--tight"
+        aria-label="文章导航"
+      >
+        {previous && (
+          <a class="post-neighbor" href={getPostPath(previous)}>
+            <span class="post-neighbor-label">← 上一篇</span>
+            <span class="post-neighbor-title">{previous.data.title}</span>
+          </a>
+        )}
+        {next && (
+          <a
+            class="post-neighbor post-neighbor--next"
+            href={getPostPath(next)}
+          >
+            <span class="post-neighbor-label">下一篇 →</span>
+            <span class="post-neighbor-title">{next.data.title}</span>
+          </a>
+        )}
+      </nav>
+    )}
+  </article>
+
+  <ReadingTools />
+</BaseLayout>

@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" role="img" aria-labelledby="cover-title">
+  <title id="cover-title">窗边的周末：窗台上的书、热咖啡和一盆绿植</title>
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#dbe2d5" />
+      <stop offset="1" stop-color="#f5ead8" />
+    </linearGradient>
+    <filter id="potShadow" x="-30%" y="-30%" width="160%" height="180%">
+      <feDropShadow dx="0" dy="14" stdDeviation="14" flood-color="#3c2d1f" flood-opacity=".2" />
+    </filter>
+  </defs>
+
+  <rect width="1200" height="675" fill="#efe3d1" />
+
+  <!-- soft wall shapes -->
+  <circle cx="1010" cy="120" r="170" fill="#e7cdb7" fill-opacity=".55" />
+  <circle cx="108" cy="620" r="190" fill="#e5d5bf" fill-opacity=".7" />
+
+  <!-- window -->
+  <rect x="78" y="76" width="440" height="380" rx="8" fill="#fbf6eb" stroke="#231f1a" stroke-width="8" />
+  <rect x="92" y="90" width="412" height="352" fill="url(#sky)" />
+  <circle cx="372" cy="206" r="76" fill="#e4b55b" />
+  <path d="M92 392c68-66 132-99 202-70 74 31 129 3 210 42v78H92Z" fill="#d5c6aa" />
+  <path d="M92 413c76-43 139-21 205 9 55 24 111 13 160-14 18-10 35-15 47-18v52H92Z" fill="#c6b394" fill-opacity=".85" />
+  <rect x="295" y="90" width="7" height="352" fill="#231f1a" />
+  <rect x="92" y="259" width="412" height="7" fill="#231f1a" />
+  <rect x="62" y="446" width="470" height="18" rx="3" fill="#231f1a" />
+
+  <!-- table -->
+  <rect x="0" y="552" width="1200" height="123" fill="#e3d3bc" />
+  <rect x="0" y="552" width="1200" height="4" fill="#231f1a" />
+
+  <!-- open book -->
+  <g transform="rotate(-3 370 555)">
+    <path d="M190 548c62-24 125-24 182 0v78c-57-22-120-22-182 0Z" fill="#fbf6ec" stroke="#231f1a" stroke-width="3" />
+    <path d="M372 548c58-24 121-24 183 0v78c-62-22-125-22-183 0Z" fill="#f3e9da" stroke="#231f1a" stroke-width="3" />
+    <path d="M372 548v78" fill="none" stroke="#231f1a" stroke-width="3" />
+    <path d="M222 581c44-11 88-10 126 1M222 600c44-11 88-10 126 1M410 582c44-11 88-10 123 1M410 601c44-11 88-10 123 1" fill="none" stroke="#231f1a" stroke-opacity=".28" stroke-width="3" stroke-linecap="round" />
+  </g>
+
+  <!-- cup and saucer -->
+  <g>
+    <ellipse cx="650" cy="558" rx="92" ry="16" fill="#ccb99e" />
+    <ellipse cx="650" cy="546" rx="88" ry="19" fill="#faf5ea" stroke="#231f1a" stroke-width="3" />
+    <path d="M604 473h94v59c0 23-21 40-47 40s-47-17-47-40v-59Z" fill="#f9f3e8" stroke="#231f1a" stroke-width="4" />
+    <path d="M699 489c39-10 44 47 1 44" fill="none" stroke="#231f1a" stroke-width="4" stroke-linecap="round" />
+    <ellipse cx="651" cy="473" rx="47" ry="11" fill="#6f4c34" stroke="#231f1a" stroke-width="4" />
+    <ellipse cx="642" cy="469" rx="21" ry="4" fill="#9d7253" fill-opacity=".7" />
+    <path d="M629 442c-15-23 14-32 0-56M652 434c-15-23 14-32 0-56M675 442c-15-23 14-32 0-56" fill="none" stroke="#231f1a" stroke-opacity=".32" stroke-width="3.5" stroke-linecap="round" />
+  </g>
+
+  <!-- plant -->
+  <g filter="url(#potShadow)">
+    <path d="M934 542c-10-138 12-238 70-306" fill="none" stroke="#3f5340" stroke-width="6" stroke-linecap="round" />
+    <path d="M968 392c-76-35-138-10-170 35 62 34 128 13 170-35Z" fill="#506451" />
+    <path d="M980 336c40-64 107-83 165-68-25 70-91 99-165 68Z" fill="#677b65" />
+    <path d="M995 462c-57-32-112-18-145 15 49 35 109 23 145-15Z" fill="#5b705c" />
+    <path d="M984 426c45-55 102-65 149-50-26 62-84 84-149 50Z" fill="#4b604c" />
+    <path d="M864 542h130l-15 96c-2 12-13 20-25 20h-50c-12 0-23-8-25-20l-15-96Z" fill="#c75a36" stroke="#231f1a" stroke-width="4" />
+    <rect x="848" y="522" width="162" height="27" rx="8" fill="#d96b44" stroke="#231f1a" stroke-width="4" />
+    <path d="M886 566l-6 80M930 566l6 80" fill="none" stroke="#231f1a" stroke-opacity=".18" stroke-width="3" />
+  </g>
+
+  <text x="66" y="636" font-family="'SFMono-Regular', Menlo, Consolas, monospace" font-size="17" letter-spacing="3.5" fill="#231f1a" fill-opacity=".58">SLOW WEEKEND / 03</text>
+</svg>

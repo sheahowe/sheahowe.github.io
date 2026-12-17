@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" role="img" aria-labelledby="cover-title">
+  <title id="cover-title">奶油色网格纸、赤陶色圆形和一张写满字的便签</title>
+  <defs>
+    <pattern id="dots" width="26" height="26" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.4" fill="#241f19" fill-opacity=".13" />
+    </pattern>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="150%">
+      <feDropShadow dx="0" dy="18" stdDeviation="22" flood-color="#201a13" flood-opacity=".22" />
+    </filter>
+    <linearGradient id="sun" x1="760" y1="100" x2="1080" y2="500" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#d96b44" />
+      <stop offset="1" stop-color="#b94a2c" />
+    </linearGradient>
+  </defs>
+
+  <rect width="1200" height="675" fill="#e9decc" />
+  <rect width="1200" height="675" fill="url(#dots)" />
+
+  <circle cx="905" cy="295" r="205" fill="url(#sun)" />
+  <circle cx="905" cy="295" r="255" fill="none" stroke="#241f19" stroke-opacity=".16" stroke-width="1.5" />
+  <path d="M705 500C805 585 980 595 1135 500" fill="none" stroke="#241f19" stroke-opacity=".4" stroke-width="3" stroke-linecap="round" />
+
+  <g transform="rotate(-5 480 315)" filter="url(#shadow)">
+    <rect x="230" y="120" width="500" height="390" rx="8" fill="#fbf7ef" />
+    <rect x="230" y="120" width="500" height="390" rx="8" fill="none" stroke="#241f19" stroke-opacity=".14" stroke-width="1" />
+
+    <!-- tape -->
+    <rect x="390" y="98" width="180" height="46" rx="3" fill="#dfb04d" transform="rotate(2 480 121)" />
+
+    <!-- bookmark -->
+    <path d="M666 120h48v122l-24-19-24 19V120Z" fill="#b94a2c" />
+
+    <circle cx="282" cy="200" r="11" fill="#d96b44" />
+    <rect x="310" y="190" width="126" height="10" rx="5" fill="#241f19" fill-opacity=".72" />
+    <rect x="310" y="210" width="74" height="7" rx="3.5" fill="#241f19" fill-opacity=".25" />
+
+    <rect x="270" y="258" width="322" height="22" rx="4" fill="#241f19" />
+    <rect x="270" y="296" width="238" height="22" rx="4" fill="#241f19" fill-opacity=".18" />
+
+    <rect x="270" y="354" width="402" height="8" rx="4" fill="#241f19" fill-opacity=".2" />
+    <rect x="270" y="380" width="350" height="8" rx="4" fill="#241f19" fill-opacity=".2" />
+    <rect x="270" y="406" width="378" height="8" rx="4" fill="#241f19" fill-opacity=".2" />
+    <path d="M270 458c52-34 100 20 158-10 42-22 78-6 113-28" fill="none" stroke="#b94a2c" stroke-width="4" stroke-linecap="round" />
+  </g>
+
+  <!-- a loose star and ring -->
+  <path d="M118 140l11 27 27 11-27 11-11 27-11-27-27-11 27-11 11-27Z" fill="#b94a2c" />
+  <circle cx="132" cy="521" r="38" fill="none" stroke="#241f19" stroke-width="2" stroke-opacity=".28" />
+  <circle cx="132" cy="521" r="15" fill="#241f19" fill-opacity=".75" />
+
+  <!-- sticker -->
+  <g transform="rotate(7 945 555)">
+    <rect x="820" y="522" width="250" height="66" rx="3" fill="#dfb04d" />
+    <text x="945" y="565" text-anchor="middle" font-family="'Songti SC', 'STSong', 'Noto Serif SC', 'SimSun', serif" font-size="27" font-weight="600" letter-spacing="7" fill="#241f19">写 下 去</text>
+  </g>
+
+  <text x="66" y="620" font-family="'SFMono-Regular', Menlo, Consolas, monospace" font-size="17" letter-spacing="3.5" fill="#241f19" fill-opacity=".65">NOTE NO. 01 / 2026</text>
+</svg>

@@ -1,0 +1,46 @@
+---
+import {
+  formatDate,
+  getPostPath,
+  getReadingTime,
+  type Post,
+} from '../lib/posts';
+import CoverImage from './CoverImage.astro';
+import TagList from './TagList.astro';
+
+interface Props {
+  post: Post;
+  eager?: boolean;
+}
+
+const { post, eager = false } = Astro.props;
+const { data } = post;
+const href = getPostPath(post);
+---
+
+<article class="post-card">
+  <div class="post-card-cover">
+    <CoverImage
+      src={data.cover}
+      alt={data.coverAlt}
+      title={data.title}
+      eager={eager}
+    />
+  </div>
+
+  <div class="post-card-body">
+    <div class="post-card-meta">
+      <time datetime={data.pubDate.toISOString()}>{formatDate(data.pubDate)}</time>
+      <span aria-hidden="true">·</span>
+      <span>{getReadingTime(post)} 分钟阅读</span>
+    </div>
+
+    <h3>
+      <a href={href} aria-label={`阅读文章：${data.title}`}>{data.title}</a>
+    </h3>
+
+    <p class="post-card-excerpt">{data.description}</p>
+
+    <TagList tags={data.tags} />
+  </div>
+</article>

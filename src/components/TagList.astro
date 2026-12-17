@@ -1,0 +1,25 @@
+---
+import { getTagPath } from '../lib/posts';
+
+interface Props {
+  tags: string[];
+  linked?: boolean;
+  label?: string;
+}
+
+const { tags, linked = false, label = '文章标签' } = Astro.props;
+---
+
+{tags.length > 0 && (
+  <ul class="tag-list" aria-label={label}>
+    {tags.map((tag) => (
+      <li>
+        {linked ? (
+          <a class="tag" href={getTagPath(tag)}>#{tag}</a>
+        ) : (
+          <span class="tag">#{tag}</span>
+        )}
+      </li>
+    ))}
+  </ul>
+)}
