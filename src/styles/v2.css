@@ -1,0 +1,252 @@
+/* ==========================================================================
+   v2 — shared interface layer: signal colour, command trigger, footer status
+   and cross-document view transitions.
+   ========================================================================== */
+
+:root {
+  --signal: #223be8;
+  --signal-bg: #223be8;
+  --signal-fg: #fff8ec;
+  --signal-line: rgba(255, 248, 236, 0.2);
+  --signal-live: #b9ff67;
+}
+
+:root[data-theme="dark"] {
+  --signal: #93aaff;
+  --signal-bg: #93aaff;
+  --signal-fg: #0e1020;
+  --signal-line: rgba(14, 16, 32, 0.22);
+  --signal-live: #0b4629;
+}
+
+/* ---------- Command trigger in the header ---------- */
+
+.command-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 38px;
+  padding: 0 11px 0 12px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ink-soft);
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    color 0.2s ease,
+    border-color 0.2s ease,
+    background-color 0.2s ease;
+}
+
+.command-trigger:hover {
+  border-color: var(--signal);
+  background: var(--surface);
+  color: var(--signal);
+}
+
+.command-trigger svg {
+  flex: none;
+}
+
+.command-trigger-kbd {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 6px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--bg-soft);
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.54rem;
+  line-height: 1.25;
+}
+
+/* ---------- Footer status rail ---------- */
+
+.footer-online {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--footer-muted);
+  letter-spacing: 0.08em;
+}
+
+.status-dot {
+  display: inline-block;
+  flex: none;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--signal-live);
+  box-shadow: 0 0 0 3px rgba(185, 255, 103, 0.12);
+}
+
+:root[data-theme="dark"] .status-dot {
+  background: #b9ff67;
+}
+
+.footer-bottom {
+  align-items: center;
+}
+
+.footer-bottom-links {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px;
+}
+
+.footer-bottom-links a {
+  color: var(--footer-ink);
+  text-decoration: none;
+  opacity: 0.68;
+  transition: color 0.2s ease, opacity 0.2s ease;
+}
+
+.footer-bottom-links a:hover {
+  color: var(--footer-accent);
+  opacity: 1;
+}
+
+.footer-fineprint {
+  margin-top: 11px;
+  color: var(--footer-muted);
+  font-family: var(--font-mono);
+  font-size: 0.59rem;
+  line-height: 1.7;
+  letter-spacing: 0.03em;
+  opacity: 0.58;
+}
+
+/* ---------- Inline links in prose-like pages ---------- */
+
+.about-copy a {
+  color: var(--ink);
+  text-decoration-color: var(--signal);
+  text-underline-offset: 4px;
+  transition: color 0.2s ease;
+}
+
+.about-copy a:hover {
+  color: var(--signal);
+}
+
+/* ---------- Related notes on an article ---------- */
+
+.related-section {
+  margin-bottom: clamp(46px, 6vw, 70px);
+}
+
+.related-heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 22px;
+  margin-bottom: 24px;
+}
+
+.related-heading h2 {
+  margin-top: 12px;
+  font-family: var(--font-serif);
+  font-size: clamp(1.9rem, 3.3vw, 2.7rem);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.03em;
+}
+
+.related-heading .text-link {
+  flex: none;
+  margin-bottom: 4px;
+}
+
+.related-grid {
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  margin-top: 0;
+}
+
+.tag-card:hover {
+  border-color: var(--signal);
+  box-shadow: 0 26px 60px -42px rgba(34, 59, 232, 0.25);
+}
+
+.tag-card:hover .tag-card-arrow {
+  border-color: var(--signal-bg);
+  background: var(--signal-bg);
+  color: var(--signal-fg);
+}
+
+/* ---------- Command palette body lock ---------- */
+
+html:has(.command-dialog[open]) {
+  overflow: hidden;
+}
+
+/* ---------- Cross-document view transitions ---------- */
+
+@view-transition {
+  navigation: auto;
+}
+
+::view-transition-old(root) {
+  animation: page-out 0.22s ease both;
+}
+
+::view-transition-new(root) {
+  animation: page-in 0.4s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+@keyframes page-out {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes page-in {
+  from {
+    opacity: 0;
+  }
+}
+
+/* ---------- Responsive header additions ---------- */
+
+@media (max-width: 640px) {
+  .command-trigger {
+    height: 34px;
+    padding: 0 8px;
+    gap: 5px;
+    font-size: 0.74rem;
+  }
+
+  .command-trigger-kbd {
+    display: none;
+  }
+}
+
+@media (max-width: 560px) {
+  .brand-name {
+    display: none;
+  }
+
+  .command-trigger {
+    width: 34px;
+    padding: 0;
+    justify-content: center;
+  }
+
+  .command-trigger-label {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}

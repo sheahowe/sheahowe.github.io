@@ -1,18 +1,23 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import FeatureCard from '../components/FeatureCard.astro';
+import FeatureStory from '../components/FeatureStory.astro';
+import HeroStage from '../components/HeroStage.astro';
 import PostCard from '../components/PostCard.astro';
+import Ticker from '../components/Ticker.astro';
 import { SITE } from '../consts';
-import { getPosts, getTagCounts } from '../lib/posts';
+import { getPosts, getTagCounts, getTagPath } from '../lib/posts';
+import '../styles/home.css';
 
 const posts = await getPosts();
+const tags = getTagCounts(posts);
 const featured = posts.find((post) => post.data.featured) ?? posts[0];
 const morePosts = posts
   .filter((post) => post.id !== featured?.id)
-  .slice(0, 4);
-const tagCount = getTagCounts(posts).length;
-const postCount = posts.length.toString().padStart(2, '0');
-const tagCountLabel = tagCount.toString().padStart(2, '0');
+  .slice(0, 2);
+const tagCountLabel = tags.length.toString().padStart(2, '0');
+const postCountLabel = posts.length.toString().padStart(2, '0');
+const consoleUser = SITE.name.toLowerCase();
+const topicSpan = morePosts.length >= 2 ? 4 : morePosts.length === 1 ? 8 : 12;
 ---
 
 <BaseLayout>
@@ -52,66 +57,21 @@ const tagCountLabel = tagCount.toString().padStart(2, '0');
         <a class="button button--ghost" href="/about/">关于我</a>
       </div>
       <ul class="hero-stats" aria-label="博客概况">
-        <li><strong>{postCount}</strong><span>篇文章</span></li>
+        <li><strong>{postCountLabel}</strong><span>篇文章</span></li>
         <li><strong>{tagCountLabel}</strong><span>个标签</span></li>
         <li><strong>{SITE.since}</strong><span>开始记录</span></li>
       </ul>
     </div>
 
-    <div class="hero-art" aria-hidden="true">
-      <div class="hero-art-dots"></div>
-      <div class="hero-art-orbit"></div>
-      <div class="hero-art-sun"></div>
-
-      <div class="art-card">
-        <div class="art-tape"></div>
-        <div class="art-label">
-          <span>NOTE / 001</span>
-          <span>{SITE.since}</span>
-        </div>
-        <p class="art-quote">
-          把日子<br />
-          过得像<br />
-          <em>自己的</em>。
-        </p>
-        <div class="art-foot">
-          <span class="art-sign">每天写一点</span>
-          <span class="art-star">✦</span>
-        </div>
-      </div>
-
-      <div class="art-note">
-        <div class="art-note-sun"></div>
-        <p>今天<br />天气很好</p>
-      </div>
-
-      <div class="art-badge">
-        <svg viewBox="0 0 100 100">
-          <defs>
-            <path
-              id="badge-circle"
-              d="M50,50 m-37,0 a37,37 0 1,1 74,0 a37,37 0 1,1 -74,0"></path>
-          </defs>
-          <text
-            fill="currentColor"
-            font-family="'SFMono-Regular', Menlo, Consolas, monospace"
-            font-size="7.4"
-            letter-spacing="2"
-          >
-            <textPath href="#badge-circle" startOffset="0">
-              记录 · 观察 · 思考 · 生活 ·
-            </textPath>
-          </text>
-        </svg>
-        <span class="art-badge-glyph">写</span>
-      </div>
-    </div>
+    <HeroStage />
   </section>
 
-  <section class="home-section container" aria-labelledby="latest-heading">
-    <div class="section-heading">
+  <Ticker />
+
+  <section class="home-section home-bento container" aria-labelledby="latest-heading">
+    <div class="section-heading section-heading--v2">
       <div>
-        <p class="eyebrow">LATEST WRITING</p>
+        <p class="eyebrow">01 / RECENT WRITING</p>
         <h2 id="latest-heading">最近写下的</h2>
       </div>
       <a class="text-link" href="/posts/">
@@ -121,15 +81,92 @@ const tagCountLabel = tagCount.toString().padStart(2, '0');
     </div>
 
     {featured ? (
-      <FeatureCard post={featured} />
+      <div class="bento-grid">
+        <div class="bento-feature">
+          <FeatureStory post={featured} />
+        </div>
+
+        <aside class="bento-card bento-now" aria-labelledby="now-heading">
+          <div class="bento-now-head">
+            <p class="eyebrow">NOW / 当下</p>
+            <span class="live-badge"><span class="live-dot"></span> LIVE</span>
+          </div>
+          <h3 class="now-title" id="now-heading">此刻，<br />在写点东西。</h3>
+          <ul class="now-list">
+            <li><span>在写</span><span>个人博客 2.0</span></li>
+            <li><span>在读</span><span>一些闲书</span></li>
+            <li><span>状态</span><span>保持好奇</span></li>
+          </ul>
+          <a class="now-link" href="/now/">
+            看看现在
+            <span aria-hidden="true">↗</span>
+          </a>
+        </aside>
+
+        <aside class="bento-console" aria-label="站内搜索">
+          <div class="console-bar" aria-hidden="true">
+            <span class="console-dots"><i></i><i></i><i></i></span>
+            <span class="console-title">{consoleUser}@blog — zsh</span>
+            <span class="console-size">80 × 24</span>
+          </div>
+          <div class="console-body" aria-hidden="true">
+            <p>
+              <span class="console-user">{consoleUser}@blog</span><span class="console-path"> ~ </span><span class="console-sig">%</span> open --garden
+            </p>
+            <p class="console-out">
+              → loaded {postCountLabel} notes · {tagCountLabel} threads
+            </p>
+            <p>
+              <span class="console-user">{consoleUser}@blog</span><span class="console-path"> ~ </span><span class="console-sig">%</span> <span class="console-caret"></span>
+            </p>
+          </div>
+          <button class="console-open" type="button" data-command-open aria-haspopup="dialog">
+            <span>打开命令面板</span>
+            <kbd aria-hidden="true">⌘ K</kbd>
+          </button>
+        </aside>
+
+        {morePosts.map((post) => (
+          <div class="bento-post">
+            <PostCard post={post} />
+          </div>
+        ))}
+
+        <aside
+          class="bento-card bento-topics"
+          style={`--topic-span: ${topicSpan};`}
+          aria-labelledby="topics-heading"
+        >
+          <div class="bento-now-head">
+            <p class="eyebrow">GARDEN / 主题</p>
+            <span class="bento-count">{tagCountLabel} THREADS</span>
+          </div>
+          <h3 class="topics-title" id="topics-heading">从这些词出发。</h3>
+          <span class="topics-watermark" aria-hidden="true">园</span>
+          <div class="topics-cloud">
+            {tags.map(({ tag, count }) => (
+              <a
+                class="topic-link"
+                href={getTagPath(tag)}
+                style={`--weight: ${count};`}
+              >
+                #{tag}<sup>{count}</sup>
+              </a>
+            ))}
+          </div>
+          <p class="topics-quote">
+            文章是种子，<br />标签是枝桠。
+          </p>
+          <div class="topics-foot">
+            <a class="text-link" href="/tags/">
+              进入主题花园
+              <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </aside>
+      </div>
     ) : (
       <div class="posts-empty">第一篇文章正在路上。</div>
-    )}
-
-    {morePosts.length > 0 && (
-      <div class="post-grid">
-        {morePosts.map((post) => <PostCard post={post} />)}
-      </div>
     )}
   </section>
 
@@ -137,7 +174,7 @@ const tagCountLabel = tagCount.toString().padStart(2, '0');
     <div class="container">
       <div class="home-about-inner">
         <div class="home-about-copy">
-          <p class="eyebrow">ABOUT THIS SPACE</p>
+          <p class="eyebrow">02 / ABOUT THIS SPACE</p>
           <h2 id="about-heading">一个不着急的地方。</h2>
           <p>
             这里不追热点，也不为算法写作。只是把读过的书、走过的路和偶尔冒出来的想法，认真地放在一个属于自己的地方。慢一点没关系，写得真一点就好。
@@ -148,7 +185,7 @@ const tagCountLabel = tagCount.toString().padStart(2, '0');
           </a>
         </div>
         <div class="home-about-art" aria-hidden="true">
-          <span class="home-about-kanji">写</span>
+          <span class="home-about-kanji">慢</span>
         </div>
       </div>
     </div>

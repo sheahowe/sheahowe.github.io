@@ -19,6 +19,14 @@ export function getPostPath(post: Post): string {
   return `/posts/${post.id}/`;
 }
 
+/** A CSS-safe, stable identifier for cross-document view transitions. */
+export function getPostTransitionId(post: Post): string {
+  return post.id.replace(
+    /[^a-zA-Z0-9_-]/g,
+    (char) => `-u${char.codePointAt(0)?.toString(16) ?? '0'}`,
+  );
+}
+
 export function getTagPath(tag: string): string {
   return `/tags/${encodeURIComponent(tag)}/`;
 }
@@ -59,6 +67,28 @@ export function getTagCounts(posts: Post[]): TagCount[] {
       (a, b) =>
         b.count - a.count || a.tag.localeCompare(b.tag, 'zh-CN'),
     );
+}
+
+export function getRelatedPosts(
+  posts: Post[],
+  current: Post,
+  limit = 2,
+): Post[] {
+  const currentTags = new Set(current.data.tags);
+
+  return posts
+    .filter((post) => post.id !== current.id)
+    .map((post) => ({
+      post,
+      shared: post.data.tags.filter((tag) => currentTags.has(tag)).length,
+    }))
+    .sort(
+      (a, b) =>
+        b.shared - a.shared ||
+        b.post.data.pubDate.getTime() - a.post.data.pubDate.getTime(),
+    )
+    .slice(0, limit)
+    .map(({ post }) => post);
 }
 
 export function getPostNeighbors(posts: Post[], current: Post) {

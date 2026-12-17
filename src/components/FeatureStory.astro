@@ -1,0 +1,66 @@
+---
+import {
+  formatDate,
+  getPostPath,
+  getPostTransitionId,
+  getReadingTime,
+  type Post,
+} from '../lib/posts';
+import CoverImage from './CoverImage.astro';
+import TagList from './TagList.astro';
+
+interface Props {
+  post: Post;
+  number?: string;
+}
+
+const { post, number = '01' } = Astro.props;
+const { data } = post;
+const href = getPostPath(post);
+const transitionId = getPostTransitionId(post);
+const coverTransition = `post-cover-${transitionId}`;
+const titleTransition = `post-title-${transitionId}`;
+---
+
+<article class="story-card">
+  <div class="story-cover" style={`view-transition-name: ${coverTransition};`}>
+    <CoverImage
+      src={data.cover}
+      alt={data.coverAlt}
+      title={data.title}
+      eager={true}
+    />
+    <span class="story-cover-label" aria-hidden="true">COVER STORY</span>
+    <span class="story-cover-number" aria-hidden="true">{number}</span>
+  </div>
+
+  <div class="story-content">
+    <div class="story-meta">
+      <span class="story-chip">精选</span>
+      <time datetime={data.pubDate.toISOString()}>{formatDate(data.pubDate)}</time>
+      <span aria-hidden="true">·</span>
+      <span>{getReadingTime(post)} 分钟阅读</span>
+    </div>
+
+    <h3 style={`view-transition-name: ${titleTransition};`}>
+      <a href={href} aria-label={`阅读文章：${data.title}`}>{data.title}</a>
+    </h3>
+
+    <p class="story-description">{data.description}</p>
+
+    <div class="story-footer">
+      <TagList tags={data.tags} />
+      <span class="story-more" aria-hidden="true">
+        阅读全文
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+          <path
+            d="M3 8h9M8.5 3.5 13 8l-4.5 4.5"
+            stroke="currentColor"
+            stroke-width="1.5"
+            stroke-linecap="round"
+            stroke-linejoin="round"></path>
+        </svg>
+      </span>
+    </div>
+  </div>
+</article>

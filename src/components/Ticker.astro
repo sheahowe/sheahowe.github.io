@@ -1,0 +1,27 @@
+---
+const items = [
+  { text: '把普通的日子，写得具体一点。', kind: 'serif' },
+  { text: 'THINK IN PUBLIC', kind: 'outline' },
+  { text: '生活 · 阅读 · 技术', kind: 'mono' },
+  { text: 'NOTES ON EVERYDAY LIFE', kind: 'outline' },
+  { text: '保持好奇，慢慢写。', kind: 'serif' },
+  { text: 'WRITE IT DOWN', kind: 'outline' },
+];
+---
+
+<div class="ticker" aria-hidden="true">
+  <div class="ticker-track">
+    {Array.from({ length: 2 }, () => (
+      <div class="ticker-group">
+        {items.map((item) => (
+          <>
+            <span class:list={['ticker-item', `ticker-item--${item.kind}`]}>
+              {item.text}
+            </span>
+            <span class="ticker-star">✳</span>
+          </>
+        ))}
+      </div>
+    ))}
+  </div>
+</div>

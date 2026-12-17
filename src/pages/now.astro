@@ -1,0 +1,79 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import { SITE } from '../consts';
+import { formatDate, getPosts } from '../lib/posts';
+import '../styles/now.css';
+
+const posts = await getPosts();
+const latest = posts[0];
+const noteCount = posts.length.toString().padStart(2, '0');
+---
+
+<BaseLayout
+  title="现在"
+  description="此刻正在写、在读与在想的事。一个不定期更新的 Now 页面。"
+>
+  <PageHeader
+    eyebrow="NOW / 此刻"
+    title="此刻，正在发生什么。"
+    description="一个不定期更新的页面。记录最近在写、在读和在想的事，也提醒自己：生活不只在已经写好的文章里。"
+  />
+
+  <div class="container now-page">
+    <div class="now-grid">
+      <article class="now-panel now-panel--large">
+        <p class="eyebrow">WRITING / 正在写</p>
+        <h2>把细小的感受，<br />写成可以重读的文章。</h2>
+        <p>
+          最近在整理这个博客的新样子：让首页多一点呼吸，让文章更好读，也让那些还没想清楚的话，有一个可以先放一放的地方。
+        </p>
+        <span class="now-panel-mark" aria-hidden="true">01</span>
+      </article>
+
+      <article class="now-panel now-panel--signal">
+        <p class="eyebrow">READING / 正在读</p>
+        <h2>读一些闲书，<br />不赶进度。</h2>
+        <p>和设计、写作、日常有关的书都会翻一翻。不列书单，也不定 KPI。</p>
+        <span class="now-panel-mark" aria-hidden="true">02</span>
+      </article>
+
+      <article class="now-panel">
+        <p class="eyebrow">THINKING / 正在想</p>
+        <h2>怎样让这里，<br />更像一个可以散步的地方。</h2>
+        <p>不只是一份简历，也不只是一个更新列表。希望每一次进来，都能发现一点新的连接。</p>
+        <span class="now-panel-mark" aria-hidden="true">03</span>
+      </article>
+
+      <article class="now-panel now-panel--terminal">
+        <div class="now-terminal-bar" aria-hidden="true">
+          <span>NOW.TXT</span>
+          <span>{SITE.since} — ∞</span>
+        </div>
+        <dl class="now-status">
+          <div>
+            <dt>状态</dt>
+            <dd>保持好奇</dd>
+          </div>
+          <div>
+            <dt>更新</dt>
+            <dd>不定期，但会一直写</dd>
+          </div>
+          <div>
+            <dt>已有</dt>
+            <dd>{noteCount} 篇文章</dd>
+          </div>
+          <div>
+            <dt>最近一次</dt>
+            <dd>{latest ? formatDate(latest.data.pubDate) : '刚刚开始'}</dd>
+          </div>
+        </dl>
+        <a class="now-back" href="/about/">关于这个小站 <span aria-hidden="true">↗</span></a>
+      </article>
+    </div>
+
+    <p class="now-footnote">
+      这一页会随着生活慢慢更新。谢谢你路过此刻。
+    </p>
+  </div>
+</BaseLayout>

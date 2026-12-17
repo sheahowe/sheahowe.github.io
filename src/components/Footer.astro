@@ -27,17 +27,26 @@ const year = new Date().getFullYear();
         <div class="footer-col">
           <h3>探索</h3>
           <ul>
-            <li><a href="/tags/">全部标签</a></li>
+            <li><a href="/tags/">主题花园</a></li>
+            <li><a href="/now/">现在</a></li>
             <li><a href="/rss.xml">RSS 订阅</a></li>
-            <li><a href="#top">回到顶部</a></li>
           </ul>
         </div>
       </nav>
     </div>
 
     <div class="footer-bottom">
+      <span class="footer-online">
+        <span class="status-dot" aria-hidden="true"></span>
+        ONLINE · GITHUB PAGES
+      </span>
       <span>© {year} {SITE.name} · 始于 {SITE.since}</span>
-      <span>用 Astro 搭建 · 文字与数据都在自己手里</span>
+      <span class="footer-bottom-links">
+        <a href={SITE.repo} target="_blank" rel="noreferrer">SOURCE</a>
+        <span aria-hidden="true">/</span>
+        <a href="#top">BACK TO TOP ↑</a>
+      </span>
     </div>
+    <p class="footer-fineprint">用 Astro 搭建 · 文字与数据都在自己手里</p>
   </div>
 </footer>

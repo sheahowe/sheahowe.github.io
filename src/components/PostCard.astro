@@ -2,6 +2,7 @@
 import {
   formatDate,
   getPostPath,
+  getPostTransitionId,
   getReadingTime,
   type Post,
 } from '../lib/posts';
@@ -16,10 +17,13 @@ interface Props {
 const { post, eager = false } = Astro.props;
 const { data } = post;
 const href = getPostPath(post);
+const transitionId = getPostTransitionId(post);
+const coverTransition = `post-cover-${transitionId}`;
+const titleTransition = `post-title-${transitionId}`;
 ---
 
 <article class="post-card">
-  <div class="post-card-cover">
+  <div class="post-card-cover" style={`view-transition-name: ${coverTransition};`}>
     <CoverImage
       src={data.cover}
       alt={data.coverAlt}
@@ -35,7 +39,7 @@ const href = getPostPath(post);
       <span>{getReadingTime(post)} 分钟阅读</span>
     </div>
 
-    <h3>
+    <h3 style={`view-transition-name: ${titleTransition};`}>
       <a href={href} aria-label={`阅读文章：${data.title}`}>{data.title}</a>
     </h3>
 

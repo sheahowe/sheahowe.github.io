@@ -4,6 +4,15 @@
 
 ![首页预览](docs/home-preview.png)
 
+## 这一版有什么
+
+- 首页：手写 WebGL 粒子「写」字，鼠标或触摸可以轻轻转动；进入视口才加载动画。
+- 视觉：动态杂志式首页、跑马灯、Bento 网格、Now 卡片和终端风格的搜索入口。
+- 站内命令面板：按 `⌘K` 或 `Ctrl+K` 打开，搜索文章、主题、页面，支持键盘上下选择与回车打开。
+- 内容体系：主题花园、现在（Now）、相关文章、RSS、站点地图、自定义 404。
+- 文章阅读：阅读进度条、代码块一键复制，以及从首页/归档标题进入文章的视图转场。
+- 深浅色主题、完整移动端适配；系统开启「减少动态效果」或浏览器不支持 WebGL 时，会自动使用静态字形和普通页面跳动。
+
 ## 现在就能看
 
 **线上地址：** <https://sheahowe.github.io/>
@@ -68,11 +77,12 @@ tags:
 ## 改成你自己的博客
 
 1. **改名字**：打开 `src/consts.ts`，把 `name` 改成你的名字或昵称。站点标题、页头、页脚和关于页里的名字会自动跟着更新。
-2. **改文案**：首页的标题与介绍在 `src/pages/index.astro`，关于页在 `src/pages/about.astro`。
+2. **改文案**：首页的标题与介绍在 `src/pages/index.astro`，关于页在 `src/pages/about.astro`，`现在` 页在 `src/pages/now.astro`。
 3. **换图片**：封面 SVG 在 `public/covers/`，站点社交分享图在 `public/social-card.png`，图标在 `public/favicon.svg`。
-4. **换主题色**：颜色、字体、圆角等变量集中在 `src/styles/global.css` 顶部的 `:root` 和 `:root[data-theme="dark"]`。
+4. **换主题色**：基础颜色与字体在 `src/styles/global.css` 顶部；电光蓝信号色和命令面板的细节在 `src/styles/v2.css`；首页专属配色在 `src/styles/home.css`。
+5. **换首页内容**：Now 卡片、终端卡片和主题卡片都在 `src/pages/index.astro` 的 Bento 网格里。
 
-目前的三篇文章和关于页文字都是示例内容，可以直接改，也可以删掉后换成自己的故事。
+目前的三篇文章、关于页文字、Now 页面和首页卡片文案都是示例内容，可以直接改，也可以删掉后换成自己的故事。
 
 > 如果改了站名，`public/social-card.svg`（以及生成出来的 `.png`）里仍然是演示用的“M2002”。分享卡片可以在改完名字后重新生成，或者先继续使用。
 
@@ -90,25 +100,27 @@ tags:
 2. 在 GitHub 仓库的 Settings → Pages → Custom domain 填入域名，并在域名服务商处添加 GitHub Pages 需要的 DNS 记录。
 3. 提交并推送；工作流会按新地址重新构建，HTTPS 证书由 GitHub Pages 自动签发。
 
-RSS 地址是 <https://sheahowe.github.io/rss.xml>。站点地图暂未添加。
+RSS 地址是 <https://sheahowe.github.io/rss.xml>；站点地图位于 <https://sheahowe.github.io/sitemap-index.xml>，`robots.txt` 也指向它。
 
 ## 项目结构
 
 ```text
 .
 ├── .github/workflows/deploy.yml  # GitHub Pages 自动部署
+├── docs/home-preview.png    # README 中的首页截图
 ├── public/                  # 原样复制到网站根目录的静态资源
 │   ├── covers/              # 示例封面
 │   ├── favicon.svg
 │   ├── social-card.png      # 社交分享图
-│   └── apple-touch-icon.png
+│   ├── apple-touch-icon.png
+│   └── robots.txt
 ├── src/
-│   ├── components/          # 页头、页脚、文章卡片、标签等组件
+│   ├── components/          # 页头、页脚、文章卡片、命令面板、WebGL 主视觉等
 │   ├── content/posts/       # 所有 Markdown 文章
 │   ├── layouts/BaseLayout.astro
 │   ├── lib/posts.ts         # 文章排序、日期、阅读时间等工具
-│   ├── pages/               # 首页、文章、标签、关于、RSS、404
-│   ├── styles/global.css    # 全站样式与主题
+│   ├── pages/               # 首页、文章、主题花园、现在、关于、RSS、404、搜索索引
+│   ├── styles/              # global.css、v2.css、home.css、now.css
 │   ├── consts.ts            # 站点名称与简介
 │   └── content.config.ts    # 文章字段校验
 ├── astro.config.mjs
@@ -122,3 +134,4 @@ RSS 地址是 <https://sheahowe.github.io/rss.xml>。站点地图暂未添加。
 - **启动时出现 `astro` 目录权限错误？** 可以临时运行 `ASTRO_TELEMETRY_DISABLED=1 npm run dev` 跳过遥测。
 - **安装依赖时报 npm 缓存权限错误？** 可以运行 `npm install --cache .npm-cache`，它会使用项目内的临时缓存目录。
 - **想换掉示例封面？** 在文章开头的 frontmatter 里把 `cover` 指向新图片即可，图片放在 `public/` 下并用 `/xxx.png` 这样的路径引用。
+- **为什么首页的「写」字没有在动？** 浏览器不支持 WebGL，或系统开启了「减少动态效果」时，会显示静态版本；也可以试试在首页移动鼠标或触摸那块黑色舞台。

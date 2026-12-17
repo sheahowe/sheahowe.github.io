@@ -9,13 +9,13 @@ const tags = getTagCounts(posts);
 ---
 
 <BaseLayout
-  title="全部标签"
-  description={`按标签浏览 ${SITE.name} 的博客文章。生活、随笔、阅读、技术，每个标签下都是一小段记录。`}
+  title="主题花园"
+  description={`主题花园：沿着标签和话题，浏览 ${SITE.name} 的博客文章。生活、随笔、阅读、技术，每个主题下都是一小段记录。`}
 >
   <PageHeader
-    eyebrow="TAGS / 标签"
-    title="按标签逛"
-    description="每一篇文章都有它关心的话题。选一个你感兴趣的词，随意逛逛。"
+    eyebrow="GARDEN / 主题花园"
+    title="主题花园"
+    description="文章是种子，标签是枝桠。选一个主题，沿着它慢慢走。"
   />
 
   <div class="container tag-page-content">
@@ -26,7 +26,7 @@ const tags = getTagCounts(posts);
             <span class="tag-card-main">
               <span class="tag-card-name">{tag}</span>
               <span class="tag-card-count">
-                {count.toString().padStart(2, '0')} 篇文章
+                {count.toString().padStart(2, '0')} NOTES
               </span>
             </span>
             <span class="tag-card-arrow" aria-hidden="true">
@@ -44,7 +44,7 @@ const tags = getTagCounts(posts);
         ))}
       </div>
     ) : (
-      <div class="posts-empty">还没有标签。等第一篇文章发布后，这里就会热闹起来。</div>
+      <div class="posts-empty">花园里还没有种子。等第一篇文章发布后，这里就会热闹起来。</div>
     )}
   </div>
 </BaseLayout>

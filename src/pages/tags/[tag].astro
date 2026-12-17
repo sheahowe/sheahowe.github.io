@@ -28,13 +28,13 @@ const posts = (await getPosts()).filter((post) => post.data.tags.includes(tag));
   description={`围绕「${tag}」写下的 ${posts.length} 篇文章。来自 ${SITE.name} 的个人博客。`}
 >
   <PageHeader
-    eyebrow="TAG / 标签"
+    eyebrow="GARDEN / 主题"
     title={`#${tag}`}
-    description={`围绕「${tag}」写下的 ${posts.length} 篇文章。`}
+    description={`围绕「${tag}」生长出来的 ${posts.length} 篇文章。`}
   >
     <div class="page-header-links">
       <a class="back-link" href="/tags/">
-        <span aria-hidden="true">←</span> 全部标签
+        <span aria-hidden="true">←</span> 主题花园
       </a>
     </div>
   </PageHeader>

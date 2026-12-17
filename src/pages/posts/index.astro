@@ -8,6 +8,7 @@ import {
   formatDate,
   getPosts,
   getPostPath,
+  getPostTransitionId,
   getReadingTime,
   getTagCounts,
   type Post,
@@ -31,7 +32,7 @@ const years = [...yearGroups.entries()].sort(([a], [b]) => b - a);
   description={`${SITE.name} 写下的全部文章，按时间整理。关于生活、阅读和技术的记录都在这里。`}
 >
   <PageHeader
-    eyebrow="ARCHIVE / 文章"
+    eyebrow="INDEX / 文章"
     title="所有文章"
     description="写过的都留在这里。按时间排好，偶尔回来看看，也算是一种重逢。"
   />
@@ -39,7 +40,7 @@ const years = [...yearGroups.entries()].sort(([a], [b]) => b - a);
   <div class="container archive-content">
     {tagNames.length > 0 && (
       <div class="archive-filter">
-        <span class="archive-filter-label">按标签浏览</span>
+        <span class="archive-filter-label">按主题浏览</span>
         <TagList tags={tagNames} linked label="按标签浏览文章" />
       </div>
     )}
@@ -61,7 +62,10 @@ const years = [...yearGroups.entries()].sort(([a], [b]) => b - a);
         <div class="archive-list">
           {yearPosts.map((post) => (
             <article class="archive-item">
-              <div class="archive-cover">
+              <div
+                class="archive-cover"
+                style={`view-transition-name: post-cover-${getPostTransitionId(post)};`}
+              >
                 <CoverImage
                   src={post.data.cover}
                   alt={post.data.coverAlt}
@@ -78,7 +82,7 @@ const years = [...yearGroups.entries()].sort(([a], [b]) => b - a);
                   <span>{getReadingTime(post)} 分钟阅读</span>
                 </div>
 
-                <h3>
+                <h3 style={`view-transition-name: post-title-${getPostTransitionId(post)};`}>
                   <a class="archive-title-link" href={getPostPath(post)}>
                     {post.data.title}
                   </a>
